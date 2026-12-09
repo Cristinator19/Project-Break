@@ -1,3 +1,4 @@
+/* Guardo los colores que comparten el menú y las tarjetas. */
 :root {
   /* Opacidad: último número, más bajo más transparente. */
   --menu-fondo: rgba(8, 19, 34, 0.25);
@@ -5,6 +6,7 @@
   --menu-resaltado: rgba(160, 221, 255, 0.2);
 }
 
+/* Centro la foto y hago que cubra toda la pantalla. */
 body {
   min-height: 100vh;
   background-color: #000;
@@ -37,7 +39,7 @@ body {
 }
 
 /* Pongo los iconos en blanco y les doy sombra para verlos sobre fotos claras. */
-.menu img {
+.menu img, .icono-tarjeta {
   filter: brightness(0) invert(1) drop-shadow(0 1px 2px #172134);
 }
 
@@ -53,7 +55,7 @@ body {
 }
 
 /* Uso el mismo borde celeste del menú para la tarjeta del reloj. */
-#reloj {
+#reloj, #weather {
   width: fit-content;
   padding: 16px 24px;
   border: 2px solid var(--menu-borde);
@@ -65,11 +67,13 @@ body {
   text-align: center;
 }
 
-#reloj h1, #reloj h2 {
-  font-size: 24px;
-  font-weight: 700;
+/* Centro el icono que hace de título en cada tarjeta. */
+.icono-tarjeta {
+  display: block;
+  margin: 0 auto;
 }
 
+/* Uso números del mismo ancho para que la hora no se mueva al cambiar los segundos. */
 #hora {
   display: block;
   margin-top: 6px;
@@ -88,6 +92,7 @@ body[data-pagina="reloj"] header {
   width: 100%;
 }
 
+/* Centro la tarjeta en la pantalla cuando abro la página del reloj. */
 .vista-reloj {
   min-height: 100vh;
   display: grid;
@@ -107,8 +112,66 @@ body[data-pagina="reloj"] header {
   font-size: clamp(2rem, 9vw, 4rem);
 }
 
+/* Dejo un poco de espacio entre la fecha y la frase. */
 .frase-reloj {
   margin-top: 15px;
   line-height: 1.5;
   font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+}
+
+/* Limito el ancho de Weather para que quede compacta en index. */
+#weather {
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+
+#weather .lugar {
+  margin: 8px 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.tiempo-actual img {
+  vertical-align: middle;
+}
+
+.temperatura {
+  font-size: 36px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* Uso letra más pequeña para la lluvia, la humedad y el viento. */
+.detalles-weather {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Solo se desplaza la fila de horas, así la tarjeta sigue siendo pequeña. */
+.prevision-horas {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--menu-borde);
+  border-radius: 10px;
+  background-color: var(--menu-fondo);
+  scrollbar-color: #a0ddff #172134;
+}
+
+/* Doy el mismo ancho a cada hora y centro el icono y los datos debajo. */
+.prevision-horas li {
+  flex: 0 0 64px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 16px;
+}
+
+.prevision-horas small {
+  font-size: 14px;
 }

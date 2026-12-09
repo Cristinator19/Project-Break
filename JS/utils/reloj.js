@@ -1,3 +1,5 @@
+import crearIconoTarjeta from "./iconoTarjeta.js";
+
 function obtenerFrase(ahora) {
   // Paso todo a minutos para distinguir, por ejemplo, las 07:00 de las 07:01.
   const minutos = ahora.getHours() * 60 + ahora.getMinutes();
@@ -35,7 +37,7 @@ export default function iniciarReloj() {
   // Uso h1 si es la página principal del reloj y h2 si va insertado en otra vista.
   const vistaCompleta = document.body.dataset.pagina === "reloj";
   const titulo = document.createElement(vistaCompleta ? "h1" : "h2");
-  titulo.textContent = "Reloj";
+  titulo.appendChild(crearIconoTarjeta("Reloj", "reloj"));
 
   // Creo los elementos donde irán la hora y la fecha.
   const hora = document.createElement("time");
