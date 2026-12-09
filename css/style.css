@@ -85,15 +85,16 @@ body {
   font-size: 20px;
 }
 
-/* En la página del reloj, dejo el menú arriba. */
-body[data-pagina="reloj"] header {
+/* Dejo el menú arriba en las páginas del reloj y de Weather. */
+body[data-pagina="reloj"] header,
+body[data-pagina="weather"] header {
   position: absolute;
   top: 0;
   width: 100%;
 }
 
-/* Centro la tarjeta en la pantalla cuando abro la página del reloj. */
-.vista-reloj {
+/* Centro cada tarjeta cuando abro su propia página. */
+.vista-reloj, .vista-weather {
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -174,4 +175,14 @@ body[data-pagina="reloj"] header {
 
 .prevision-horas small {
   font-size: 14px;
+}
+
+/* En la página de Weather dejo más espacio para ver varias horas a la vez. */
+.vista-weather #weather {
+  max-width: 640px;
+  padding: 24px;
+}
+
+.vista-weather .temperatura {
+  font-size: 48px;
 }

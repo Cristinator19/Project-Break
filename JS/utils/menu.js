@@ -8,7 +8,7 @@ export default function iniciarMenu() {
   <a href="./reloj.html" title="Reloj">
     <img src="./img/iconos/reloj.svg" alt="Reloj" width="24" height="24">
   </a>
-  <a href="./index.html#weather" title="Weather">
+  <a href="./weather.html" title="Weather">
     <img src="./img/iconos/weather.svg" alt="Weather" width="24" height="24">
   </a>
   <a href="./index.html#contrasenas" title="Contraseñas">

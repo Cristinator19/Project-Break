@@ -59,7 +59,8 @@ async function obtenerTiempo(ubicacion) {
 // Genero la estructura HTML inicial de la tarjeta del tiempo y la deja oculta hasta tener datos.
 function crearTarjetaTiempo(tarjeta) {
   // Creo el encabezado y el texto de estado inicial para accesibilidad.
-  const titulo = document.createElement("h2");
+  const vistaCompleta = document.body.dataset.pagina === "weather";
+  const titulo = document.createElement(vistaCompleta ? "h1" : "h2");
   titulo.appendChild(crearIconoTarjeta("Weather", "weather"));
 
   const lugar = document.createElement("p");
