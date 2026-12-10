@@ -1,4 +1,4 @@
-import crearIconoTarjeta from "./iconoTarjeta.js";
+import crearTituloTarjeta from "./iconoTarjeta.js";
 
 /* ---------------- WIDGET DEL TIEMPO ---------------- */
 
@@ -60,8 +60,7 @@ async function obtenerTiempo(ubicacion) {
 function crearTarjetaTiempo(tarjeta) {
   // Creo el encabezado y el texto de estado inicial para accesibilidad.
   const vistaCompleta = document.body.dataset.pagina === "weather";
-  const titulo = document.createElement(vistaCompleta ? "h1" : "h2");
-  titulo.appendChild(crearIconoTarjeta("Weather", "weather"));
+  const titulo = crearTituloTarjeta("El tiempo", "weather", vistaCompleta);
 
   const lugar = document.createElement("p");
   lugar.className = "lugar";

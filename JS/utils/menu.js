@@ -11,7 +11,7 @@ export default function iniciarMenu() {
   <a href="./weather.html" title="Weather">
     <img src="./img/iconos/weather.svg" alt="Weather" width="24" height="24">
   </a>
-  <a href="./index.html#contrasenas" title="Contraseñas">
+  <a href="./contrasenas.html" title="Contraseñas">
     <img src="./img/iconos/contrasenas.svg" alt="Contraseñas" width="24" height="24">
   </a>
   <a href="./index.html#enlaces" title="Enlaces">

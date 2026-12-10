@@ -1,4 +1,4 @@
-// Al añadir una foto a img/fondos, incluye aquí su nombre con la extensión.
+// Añadir su nombre con la extensión.
 const fondos = [
   "galaxia.jpg",
   "galaxia2.jpg",
@@ -21,7 +21,7 @@ const fondos = [
 let fondoActual;
 
 export default function cambiarFondo() {
-  // Excluimos el fondo visible para que cada cambio se note.
+  // Excluyo el fondo visible para que cada cambio se note.
   const disponibles = fondos.filter(fondo => fondo !== fondoActual);
   const indice = Math.floor(Math.random() * disponibles.length);
   fondoActual = disponibles[indice];
