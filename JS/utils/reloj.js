@@ -5,7 +5,11 @@ function obtenerFrase(ahora) {
   const minutos = ahora.getHours() * 60 + ahora.getMinutes();
 
   switch (true) {
-    case minutos <= 7 * 60 && minutos >= 1:
+    // A las 00:00 todavía toca la frase de la noche.
+    case minutos === 0 || minutos > 22 * 60:
+      return "Guardando partida... No apagues el sistema todavía. Mañana será otro día con nuevos bugs por descubrir.";
+
+    case minutos <= 7 * 60:
       return "Son horas de vampiro: si sigues despierto, es que el bug ganó.";
 
     case minutos <= 12 * 60:
@@ -20,12 +24,9 @@ function obtenerFrase(ahora) {
     case minutos <= 18 * 60:
       return "La tarde es joven, pero tu taza de café pide refuerzos.";
 
-    case minutos <= 22 * 60:
-      return "¡Es una trampa! Hacer más horas extra rara vez sale bien.";
-
     default:
-      // Cubre desde las 22:01 (1321 min) hasta las 23:59 (1439 min) y las 00:00 (0 min)
-      return "Guardando partida... No apagues el sistema todavía. Mañana será otro día con nuevos bugs por descubrir.";
+      // Solo queda el tramo de 18:01 a 22:00.
+      return "¡Es una trampa! Hacer más horas extra rara vez sale bien.";
   }
 }
 

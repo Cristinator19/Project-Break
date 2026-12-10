@@ -1,21 +1,21 @@
 // Añadir su nombre con la extensión.
 const fondos = [
-  "galaxia.jpg",
-  "galaxia2.jpg",
-  "galaxia3.jpg",
-  "galaxia4.jpg",
-  "galaxia5.jpg",
-  "galaxia6.jpg",
-  "nebulosa.jpg",
-  "nebulosa2.jpg",
-  "nebulosa3.jpg",
-  "nebulosa4.jpg",
-  "nebulosa5.jpg",
-  "planets.jpg",
-  "planets2.jpg",
-  "planets3.jpg",
-  "planets4.jpg",
-  "planets5.jpg"
+  "galaxia.webp",
+  "galaxia2.webp",
+  "galaxia3.webp",
+  "galaxia4.webp",
+  "galaxia5.webp",
+  "galaxia6.webp",
+  "nebulosa.webp",
+  "nebulosa2.webp",
+  "nebulosa3.webp",
+  "nebulosa4.webp",
+  "nebulosa5.webp",
+  "planets.webp",
+  "planets2.webp",
+  "planets3.webp",
+  "planets4.webp",
+  "planets5.webp"
 ];
 
 let fondoActual;
