@@ -14,7 +14,7 @@ export default function iniciarMenu() {
   <a href="./contrasenas.html" title="Contraseñas">
     <img src="./img/iconos/contrasenas.svg" alt="Contraseñas" width="24" height="24">
   </a>
-  <a href="./index.html#enlaces" title="Enlaces">
+  <a href="./enlaces.html" title="Enlaces">
     <img src="./img/iconos/enlaces.svg" alt="Enlaces" width="24" height="24">
   </a>
 </nav>

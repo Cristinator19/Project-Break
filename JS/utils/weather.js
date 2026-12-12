@@ -69,14 +69,14 @@ function crearTarjetaTiempo(tarjeta) {
 
   // Dejo los datos ocultos hasta que responda WeatherAPI.
   const tiempoActual = document.createElement("div");
-  tiempoActual.className = "tiempo-actual";
+  tiempoActual.className = "tiempoActual";
   tiempoActual.hidden = true;
 
   // Creo los elementos donde se pintarán el estado, el icono y la temperatura.
   const estado = document.createElement("p");
   estado.className = "estado";
   const icono = document.createElement("img");
-  icono.className = "icono-actual";
+  icono.className = "iconoActual";
   icono.alt = "";
   icono.width = 64;
   icono.height = 64;
@@ -97,11 +97,11 @@ function crearTarjetaTiempo(tarjeta) {
   tiempoActual.appendChild(temperatura);
 
   const detalles = document.createElement("p");
-  detalles.className = "detalles-weather";
+  detalles.className = "detallesWeather";
   tiempoActual.appendChild(detalles);
 
   const prevision = document.createElement("ul");
-  prevision.className = "prevision-horas";
+  prevision.className = "previsionHoras";
   prevision.tabIndex = 0;
   prevision.setAttribute("aria-label", "Previsión de hoy por horas");
   tiempoActual.appendChild(prevision);
@@ -148,17 +148,17 @@ function mostrarTiempo(tarjeta, datos) {
   tarjeta.querySelector(".estado").textContent = datos.current.condition.text;
   tarjeta.querySelector(".temperatura").textContent = `${datos.current.temp_c} °C`;
   
-  const icono = tarjeta.querySelector(".icono-actual");
+  const icono = tarjeta.querySelector(".iconoActual");
   
   icono.src = new URL(datos.current.condition.icon, "https://cdn.weatherapi.com").href;
   
   const actual = datos.current;
-  tarjeta.querySelector(".detalles-weather").textContent =
+  tarjeta.querySelector(".detallesWeather").textContent =
     `Precipitación: ${actual.precip_mm} mm · 
     Humedad: ${actual.humidity} % · 
     Viento: ${actual.wind_kph} km/h`;
-  mostrarHoras(tarjeta.querySelector(".prevision-horas"), datos.forecast.forecastday[0].hour);
-  tarjeta.querySelector(".tiempo-actual").hidden = false;
+  mostrarHoras(tarjeta.querySelector(".previsionHoras"), datos.forecast.forecastday[0].hour);
+  tarjeta.querySelector(".tiempoActual").hidden = false;
 }
 
 // Coordina la obtención de ubicación, la petición del tiempo y el pintado o manejo de errores.

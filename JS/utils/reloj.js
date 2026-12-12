@@ -55,7 +55,7 @@ export default function iniciarReloj() {
   let frase;
   if (vistaCompleta) {
     frase = document.createElement("p");
-    frase.className = "frase-reloj";
+    frase.className = "fraseReloj";
     tarjeta.appendChild(frase);
   }
 

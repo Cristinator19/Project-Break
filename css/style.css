@@ -40,7 +40,7 @@ body {
 }
 
 /* Pongo los iconos en blanco y les doy sombra para verlos sobre fotos claras. */
-.menu img, .icono-tarjeta {
+.menu img, .iconoTarjeta {
   filter: brightness(0) invert(1) drop-shadow(0 1px 2px #172134);
 }
 
@@ -56,7 +56,7 @@ body {
 }
 
 /* Uso el mismo borde celeste del menú para la tarjeta del reloj. */
-#reloj, #weather, #contrasenas {
+#reloj, #weather, #contrasenas, #enlaces {
   width: fit-content;
   padding: 16px 24px;
   border: 2px solid var(--menu-borde);
@@ -69,7 +69,7 @@ body {
 }
 
 /* Centro el icono y el nombre juntos en la cabecera de cada tarjeta. */
-.titulo-tarjeta {
+.tituloTarjeta {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,7 +86,7 @@ body {
   text-shadow: 0 1px 3px #172134;
 }
 
-.icono-tarjeta {
+.iconoTarjeta {
   flex-shrink: 0;
 }
 
@@ -104,26 +104,27 @@ body {
 /* Dejo el menú arriba en las páginas del reloj y de Weather. */
 body[data-pagina="reloj"] header,
 body[data-pagina="weather"] header,
-body[data-pagina="contrasenas"] header {
+body[data-pagina="contrasenas"] header,
+body[data-pagina="enlaces"] header {
   position: absolute;
   top: 0;
   width: 100%;
 }
 
 /* Centro cada tarjeta cuando abro su propia página. */
-.vista-reloj, .vista-weather, .vista-contrasenas {
+.vistaReloj, .vistaWeather, .vistaContrasenas, .vistaEnlaces {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 90px 16px;
 }
 
-.vista-reloj #reloj {
+.vistaReloj #reloj {
   width: 100%;
   max-width: 600px;
 }
 
-.vista-reloj #hora {
+.vistaReloj #hora {
   /* Con el tamaño de letra habitual del navegador, 1rem equivale a 16px.
      2rem es el mínimo (32px), 9vw es el 9% del ancho de la ventana
      y 4rem es el máximo (64px). */
@@ -131,7 +132,7 @@ body[data-pagina="contrasenas"] header {
 }
 
 /* Dejo un poco de espacio entre la fecha y la frase. */
-.frase-reloj {
+.fraseReloj {
   margin-top: 15px;
   font-weight: bold;
   line-height: 1.5;
@@ -153,7 +154,7 @@ body[data-pagina="contrasenas"] header {
   font-weight: bold;
 }
 
-.tiempo-actual img {
+.tiempoActual img {
   vertical-align: middle;
 }
 
@@ -164,26 +165,37 @@ body[data-pagina="contrasenas"] header {
 }
 
 /* Uso letra más pequeña para la lluvia, la humedad y el viento. */
-.detalles-weather {
+.detallesWeather {
   font-size: 16px;
   line-height: 1.5;
 }
 
-/* Solo se desplaza la fila de horas, así la tarjeta sigue siendo pequeña. */
-.prevision-horas {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  margin-top: 12px;
-  padding: 8px;
+/* Uso el mismo borde y fondo para la previsión y los recuadros de los enlaces. */
+.previsionHoras,
+.listaEnlaces:not(:empty),
+.listaEnlaces li {
   border: 1px solid var(--menu-borde);
   border-radius: 10px;
   background-color: var(--menu-fondo);
+}
+
+/* Las dos listas llevan la misma barra celeste sobre azul oscuro. */
+.previsionHoras,
+.listaEnlaces:not(:empty) {
+  margin-top: 12px;
   scrollbar-color: #a0ddff #172134;
 }
 
+/* Solo se desplaza la fila de horas, así la tarjeta sigue siendo pequeña. */
+.previsionHoras {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px;
+}
+
 /* Doy el mismo ancho a cada hora y centro el icono y los datos debajo. */
-.prevision-horas li {
+.previsionHoras li {
   flex: 0 0 64px;
   display: grid;
   justify-items: center;
@@ -191,22 +203,22 @@ body[data-pagina="contrasenas"] header {
   font-size: 16px;
 }
 
-.prevision-horas small {
+.previsionHoras small {
   font-size: 14px;
 }
 
 /* En la página de Weather dejo más espacio para ver varias horas a la vez. */
-.vista-weather #weather {
+.vistaWeather #weather {
   max-width: 640px;
   padding: 24px;
 }
 
-.vista-weather .temperatura {
+.vistaWeather .temperatura {
   font-size: 48px;
 }
 
 /* En la portada dejo la tarjeta compacta. */
-#contrasenas {
+#contrasenas, #enlaces {
   width: 100%;
   max-width: 380px;
   box-sizing: border-box;
@@ -214,18 +226,18 @@ body[data-pagina="contrasenas"] header {
 }
 
 /* En su propia página le doy más espacio al formulario. */
-.vista-contrasenas #contrasenas {
+.vistaContrasenas #contrasenas, .vistaEnlaces #enlaces {
   max-width: 512px;
   padding: 24px;
 }
 
 /* Coloco la etiqueta, el campo, el botón y el resultado uno debajo de otro. */
-#contrasenas form {
+#contrasenas form, #enlaces form {
   display: grid;
   gap: 12px;
 }
 
-#contrasenas input, #contrasenas button {
+#contrasenas input, #contrasenas button, #enlaces input, #enlaces button {
   font: inherit;
   padding: 10px;
   border: 1px solid var(--menu-borde);
@@ -233,7 +245,7 @@ body[data-pagina="contrasenas"] header {
 }
 
 /* Agrupo el número y las dos flechas dentro del mismo borde. */
-.control-longitud {
+.controlLongitud {
   justify-self: center;
   display: grid;
   grid-template-columns: 72px 32px;
@@ -259,7 +271,7 @@ body[data-pagina="contrasenas"] header {
   margin: 0;
 }
 
-#contrasenas .control-longitud button {
+#contrasenas .controlLongitud button {
   padding: 0;
   min-height: 24px;
   background: transparent;
@@ -269,13 +281,13 @@ body[data-pagina="contrasenas"] header {
   color: #b7e5ff;
 }
 
-#contrasenas button {
+#contrasenas button, #enlaces button {
   background-color: #b7e5ff;
   color: #172134;
   cursor: pointer;
 }
 
-#contrasenas button[type="submit"] {
+#contrasenas button[type="submit"], #enlaces button[type="submit"] {
   font-size: 20px;
   font-weight: bold;
 }
@@ -290,6 +302,91 @@ body[data-pagina="contrasenas"] header {
 }
 
 /* Dejo un poco más de aire entre el botón y la contraseña generada. */
-.bloque-resultado {
+.bloqueResultado {
   margin-top: 12px;
+}
+
+/* Mantengo los campos oscuros y dejo que la dirección quepa también en móvil. */
+#enlaces input {
+  min-width: 0;
+  background-color: #15283c;
+  color: white;
+}
+
+#enlaces input::placeholder {
+  color: #b6c7d7;
+}
+
+/* Separo el aviso del botón solo cuando hay un error. */
+.errorEnlaces:not(:empty) {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: rgba(32, 12, 20, 0.85);
+  color: #ff9494;
+  font-weight: bold;
+}
+
+/* Coloco los enlaces en fila y, cuando no caben, pasan a la siguiente. */
+.listaEnlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  box-sizing: border-box;
+  /* Solo aparece la barra cuando la lista supera esta altura. */
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* Dejo sitio para las X sin añadir espacio cuando la lista está vacía. */
+.listaEnlaces:not(:empty) {
+  padding: 12px;
+}
+
+.listaEnlaces li {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 104px;
+  min-width: 0;
+  min-height: 50px;
+}
+
+/* Centro el nombre y dejo que se parta si es muy largo. */
+.listaEnlaces a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.listaEnlaces a:hover {
+  text-decoration: underline;
+}
+
+/* Coloco la X en la esquina tomando como referencia el recuadro de cada enlace. */
+#enlaces .listaEnlaces button {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #15283c;
+  color: white;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#enlaces .listaEnlaces button:hover,
+#enlaces .listaEnlaces button:focus-visible {
+  background-color: #983545;
 }

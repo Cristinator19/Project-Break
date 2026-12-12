@@ -64,7 +64,7 @@ export default function iniciarContrasenas() {
 
   // Dejo dos flechas visibles para cambiar la longitud también en el móvil.
   const control = document.createElement("div");
-  control.className = "control-longitud";
+  control.className = "controlLongitud";
   control.appendChild(longitud);
   for (const subir of [true, false]) {
     const flecha = document.createElement("button");
@@ -83,15 +83,15 @@ export default function iniciarContrasenas() {
   boton.textContent = "Generar contraseña";
   // Preparo el resultado una vez y lo muestro al generar la primera contraseña.
   const bloqueResultado = document.createElement("div");
-  bloqueResultado.className = "bloque-resultado";
+  bloqueResultado.className = "bloqueResultado";
   bloqueResultado.hidden = true;
 
   const etiquetaResultado = document.createElement("label");
-  etiquetaResultado.htmlFor = "resultado-contrasena";
+  etiquetaResultado.htmlFor = "resultadoContrasena";
   etiquetaResultado.textContent = "Contraseña generada:";
   
   const resultado = document.createElement("output");
-  resultado.id = "resultado-contrasena";
+  resultado.id = "resultadoContrasena";
   bloqueResultado.appendChild(etiquetaResultado);
   bloqueResultado.appendChild(resultado);
 
