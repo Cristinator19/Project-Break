@@ -55,6 +55,61 @@ body {
   outline: 2px solid white;
 }
 
+/* Centro la portada y dejo un margen a los lados en pantallas pequeñas. */
+#inicio main {
+  max-width: 896px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+}
+
+/* Divido el espacio en dos columnas iguales. */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+/* Cada columna va a su ritmo para que no quede un hueco debajo del reloj. */
+.columnaTarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Solo en la portada doy el mismo ancho a las cuatro tarjetas. */
+#inicio .tarjeta {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+#inicio #hora {
+  font-size: clamp(32px, 5vw, 44px);
+}
+
+@media (max-width: 760px) {
+  .tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+
+  /* En móvil coloco las cuatro tarjetas en una sola columna y dejo los enlaces al final. */
+  .columnaTarjetas {
+    display: contents;
+  }
+
+  #inicio #enlaces {
+    order: 1;
+  }
+
+  #inicio .tarjeta {
+    padding: 16px;
+  }
+}
+
 /* Uso el mismo borde celeste del menú para la tarjeta del reloj. */
 #reloj, #weather, #contrasenas, #enlaces {
   width: fit-content;
