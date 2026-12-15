@@ -138,7 +138,7 @@ function mostrarSol(contenedor, astro) {
   contenedor.replaceChildren();
   for (const [nombre, hora] of [["Amanecer", astro?.sunrise], ["Atardecer", astro?.sunset]]) {
     const dato = document.createElement("span");
-    dato.append(crearIcono(nombre.toLowerCase()), nombre, horaSolar(hora));
+    dato.append(crearIcono(nombre.toLowerCase()), `${nombre} ${horaSolar(hora)}`);
     contenedor.appendChild(dato);
   }
 }
