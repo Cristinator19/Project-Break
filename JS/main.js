@@ -7,6 +7,9 @@ import iniciarEnlaces from "./utils/enlaces.js";
 
 iniciarMenu();
 
+const pie = document.createElement("footer");
+pie.textContent = `Diseñado y desarrollado por Cristina · © ${new Date().getFullYear()}`;
+document.body.appendChild(pie);
 
 // Elegimos el primer fondo al abrir la página.
 cambiarFondo();

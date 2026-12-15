@@ -9,11 +9,28 @@
 /* Centro la foto y hago que cubra toda la pantalla. */
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: #000;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   transition: all 1s ease;
+}
+
+/* El pie queda abajo y se desplaza con la página si el contenido crece. */
+footer {
+  margin-top: auto;
+  padding: 6px 12px;
+  background-color: rgba(8, 19, 34, 0.68);
+  backdrop-filter: blur(3px);
+  border-top: 1px solid var(--menu-borde);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px #081322, 0 0 6px #081322;
 }
 
 /* Centro el menú arriba. */
@@ -57,6 +74,7 @@ body {
 
 /* Centro la portada y dejo un margen a los lados en pantallas pequeñas. */
 #inicio main {
+  width: 100%;
   max-width: 896px;
   margin: 0 auto;
   padding: 8px 16px 32px;
@@ -168,10 +186,10 @@ body[data-pagina="enlaces"] header {
 
 /* Centro cada tarjeta cuando abro su propia página. */
 .vistaReloj, .vistaWeather, .vistaContrasenas, .vistaEnlaces {
-  min-height: 100vh;
+  flex: 1 0 auto;
   display: grid;
   place-items: center;
-  padding: 90px 16px;
+  padding: 90px 16px 54px;
 }
 
 .vistaReloj #reloj {
