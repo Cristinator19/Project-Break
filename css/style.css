@@ -241,31 +241,92 @@ body[data-pagina="enlaces"] header {
   scrollbar-color: #a0ddff #172134;
 }
 
-/* Solo se desplaza la fila de horas, así la tarjeta sigue siendo pequeña. */
+/* Cada columna reúne la previsión de una hora. */
 .previsionHoras {
-  display: flex;
-  gap: 6px;
+  position: relative;
   overflow-x: auto;
-  padding: 8px;
+  background-color: rgba(8, 19, 34, 0.72);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Doy el mismo ancho a cada hora y centro el icono y los datos debajo. */
-.previsionHoras li {
-  flex: 0 0 64px;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
+.previsionHoras table {
+  border-collapse: separate;
+  white-space: nowrap;
+}
+
+.previsionHoras :is(th, td) {
+  vertical-align: middle;
+  padding: 8px 6px;
+}
+
+.previsionHoras tr:nth-child(even) {
+  background-color: rgba(160, 221, 255, 0.06);
+}
+
+.previsionHoras td[title] img {
+  margin-right: 4px;
+}
+
+.previsionHoras th[scope="col"] {
+  min-width: 74px;
+}
+
+.previsionHoras [data-campo="condition"] td {
+  padding-block: 0;
+}
+
+.previsionHoras [data-campo="temp_c"] td {
+  font-weight: bold;
   font-size: 16px;
 }
 
-.previsionHoras small {
-  font-size: 14px;
+.previsionHoras .horaActual {
+  background-color: var(--menu-resaltado);
+  border-inline: 1px solid #a0ddff;
+}
+
+.previsionHoras th.horaActual {
+  background-color: #a0ddff;
+  color: #102135;
+  text-shadow: none;
+  font-weight: bold;
+}
+
+.previsionHoras tr:last-child .horaActual {
+  border-bottom: 1px solid #a0ddff;
+}
+
+.horasSol, .horasSol span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.horasSol {
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.horasSol img {
+  filter: brightness(0) saturate(100%) invert(87%) sepia(43%) saturate(685%) hue-rotate(320deg);
+}
+
+.vistaWeather {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* En la página de Weather dejo más espacio para ver varias horas a la vez. */
 .vistaWeather #weather {
-  max-width: 640px;
-  padding: 24px;
+  max-width: 880px;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.vistaWeather .previsionHoras th[scope="col"] {
+  min-width: 96px;
 }
 
 .vistaWeather .temperatura {
@@ -342,7 +403,12 @@ body[data-pagina="enlaces"] header {
   cursor: pointer;
 }
 
-#contrasenas button[type="submit"], #enlaces button[type="submit"] {
+#enlaces button[type="submit"], #enlaces .eliminarTodos {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#contrasenas button[type="submit"], #enlaces button[type="submit"], #enlaces .eliminarTodos {
   font-size: 20px;
   font-weight: bold;
 }
@@ -474,6 +540,15 @@ body[data-pagina="enlaces"] header {
   line-height: 1;
 }
 
+#enlaces .eliminarTodos {
+  margin-top: 12px;
+  background-color: #15283c;
+  color: white;
+  border-color: #ed8998;
+}
+
+#enlaces .eliminarTodos:hover,
+#enlaces .eliminarTodos:focus-visible,
 #enlaces .listaEnlaces button:hover,
 #enlaces .listaEnlaces button:focus-visible {
   background-color: #983545;

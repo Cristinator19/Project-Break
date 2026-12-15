@@ -38,6 +38,11 @@ function esDireccionValida(texto) {
   }
 }
 
+// Para comparar nombres ignoro mayúsculas y espacios de más.
+function normalizarNombre(nombre) {
+  return nombre.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
 function leerEnlaces() {
   const texto = localStorage.getItem(claveEnlaces);
   // La primera vez empiezo con una lista vacía.
@@ -108,6 +113,17 @@ export default function iniciarEnlaces() {
   lista.setAttribute("aria-label", "Enlaces guardados");
   tarjeta.appendChild(lista);
 
+  const eliminarTodos = document.createElement("button");
+  eliminarTodos.type = "button";
+  eliminarTodos.className = "eliminarTodos";
+  eliminarTodos.textContent = "Eliminar todos los enlaces";
+  eliminarTodos.hidden = true;
+  tarjeta.appendChild(eliminarTodos);
+
+  eliminarTodos.addEventListener("click", () => {
+    if (actualizarEnlaces("eliminarTodos")) titulo.focus();
+  });
+
   function mostrarEnlaces() {
     try {
       const enlaces = leerEnlaces();
@@ -135,6 +151,8 @@ export default function iniciarEnlaces() {
         fila.appendChild(eliminar);
         lista.appendChild(fila);
       }
+      //Si no hay enlaces, oculto el botón de eliminar todos y borro el mensaje de error.
+      eliminarTodos.hidden = lista.childElementCount === 0;
       mensaje.textContent = "";
     } catch {
       mensaje.textContent = "No se pudieron leer los enlaces guardados.";
@@ -145,12 +163,32 @@ export default function iniciarEnlaces() {
     try {
       let enlaces = leerEnlaces();
 
-      if (accion === "eliminar") {
+      if (accion === "eliminarTodos") {
+        enlaces = [];
+      } else if (accion === "eliminar") {
         const idEliminar = dato;
         // Me quedo con todos los enlaces que tienen un id distinto al que quiero borrar.
         enlaces = enlaces.filter(enlace => enlace.id !== idEliminar);
       } else if (accion === "añadir") {
-        // Al añadir recibo el enlace completo y lo pongo al final de la lista.
+        const nombreNuevo = normalizarNombre(dato.nombre);
+        const nombreRepetido = enlaces.some(enlace => normalizarNombre(enlace.nombre) === nombreNuevo);
+        if (nombreRepetido) {
+          errorFormulario.textContent = "Ya existe un enlace con ese nombre.";
+          titulo.focus();
+          return false;
+        }
+
+        // URL unifica el dominio y la barra de la raíz, pero respeta la ruta.
+        const urlNueva = new URL(dato.url).href;
+        const urlRepetida = enlaces.some(enlace =>
+          esDireccionValida(enlace.url) && new URL(enlace.url).href === urlNueva
+        );
+        if (urlRepetida) {
+          errorFormulario.textContent = "Esta dirección web ya está guardada.";
+          direccion.focus();
+          return false;
+        }
+
         enlaces.push(dato);
       }
 
@@ -180,7 +218,7 @@ export default function iniciarEnlaces() {
       return;
     }
     errorFormulario.textContent = "";
-    // Cada entrada tiene su propio identificador, incluso si dos se llaman igual.
+    // El identificador permite eliminar cada enlace por separado.
     const nuevo = { id: crypto.randomUUID(), nombre, url };
     // Solo limpio los campos si se ha guardado el enlace.
     if (actualizarEnlaces("añadir", nuevo)) {

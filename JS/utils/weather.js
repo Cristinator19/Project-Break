@@ -100,7 +100,13 @@ function crearTarjetaTiempo(tarjeta) {
   detalles.className = "detallesWeather";
   tiempoActual.appendChild(detalles);
 
-  const prevision = document.createElement("ul");
+  if (vistaCompleta) {
+    const sol = document.createElement("div");
+    sol.className = "horasSol";
+    tiempoActual.appendChild(sol);
+  }
+
+  const prevision = document.createElement("div");
   prevision.className = "previsionHoras";
   prevision.tabIndex = 0;
   prevision.setAttribute("aria-label", "Previsión de hoy por horas");
@@ -111,34 +117,91 @@ function crearTarjetaTiempo(tarjeta) {
   tarjeta.appendChild(tiempoActual);
 }
 
-function mostrarHoras(lista, horas) {
-  // Quito las horas anteriores si la ubicación cambia de Sevilla a la ciudad.
-  lista.replaceChildren();
-  for (const hora of horas) {
-    const columna = document.createElement("li");
-    const horario = document.createElement("time");
-    //WeatherAPI devuelve cada hora de la previsión con este formato de texto: "2026-12-09 15:00" (fecha + espacio + hora).
-    horario.textContent = hora.time.split(" ")[1];
-    horario.dateTime = horario.textContent;
+function crearIcono(archivo) {
+  const icono = document.createElement("img");
+  icono.src = `./img/iconos/${archivo}.svg`;
+  icono.alt = "";
+  icono.width = 22;
+  icono.height = 22;
+  return icono;
+}
 
-    const icono = document.createElement("img");
-    icono.src = new URL(hora.condition.icon, "https://cdn.weatherapi.com").href;
-    icono.alt = hora.condition.text;
-    icono.width = 44;
-    icono.height = 44;
+// WeatherAPI devuelve el amanecer y el atardecer en formato de 12 horas.
+function horaSolar(texto) {
+  const partes = texto?.match(/^(\d+):(\d+) (AM|PM)$/i);
+  if (!partes) return "—";
+  const hora = Number(partes[1]) % 12 + (partes[3].toUpperCase() === "PM" ? 12 : 0);
+  return String(hora).padStart(2, "0") + ":" + partes[2];
+}
 
-    const grados = document.createElement("strong");
-    grados.textContent = `${hora.temp_c} °C`;
-    const lluvia = document.createElement("small");
-    lluvia.textContent = `${hora.precip_mm} mm`;
-    lluvia.title = "Precipitación prevista";
-
-    columna.appendChild(horario);
-    columna.appendChild(icono);
-    columna.appendChild(grados);
-    columna.appendChild(lluvia);
-    lista.appendChild(columna);
+function mostrarSol(contenedor, astro) {
+  contenedor.replaceChildren();
+  for (const [nombre, hora] of [["Amanecer", astro?.sunrise], ["Atardecer", astro?.sunset]]) {
+    const dato = document.createElement("span");
+    dato.append(crearIcono(nombre.toLowerCase()), nombre, horaSolar(hora));
+    contenedor.appendChild(dato);
   }
+}
+
+function mostrarHoras(contenedor, horas, horaLocal, vistaCompleta) {
+  // Cada fila indica el icono, el título, el campo de WeatherAPI y su unidad.
+  const filas = [
+    [null, "Hora", "time"],
+    [null, "Estado", "condition"],
+    ["temperatura", "Temperatura", "temp_c", " °C"]
+  ];
+  if (vistaCompleta) filas.push(["sensacion", "Sensación térmica", "feelslike_c", " °C"]);
+  filas.push(["lluvia", "Precipitación", "precip_mm", " mm"]);
+  if (vistaCompleta) {
+    filas.push(
+      ["probabilidad", "Prob. de lluvia", "chance_of_rain", " %"],
+      ["humedad", "Humedad", "humidity", " %"],
+      ["viento", "Viento", "wind_kph", " km/h"],
+      ["uv", "Índice UV", "uv", ""]
+    );
+  }
+
+  const tabla = document.createElement("table");
+  tabla.setAttribute("aria-label", "Previsión de hoy por horas");
+  const horaActual = Number(horaLocal.split(" ")[1].split(":")[0]);
+  for (const [archivo, nombre, campo, unidad] of filas) {
+    const fila = tabla.insertRow();
+    fila.dataset.campo = campo;
+
+    for (const hora of horas) {
+      const celda = document.createElement(campo === "time" ? "th" : "td");
+      const horario = hora.time.split(" ")[1];
+      const actual = Number(horario.split(":")[0]) === horaActual;
+      if (actual) celda.className = "horaActual";
+      if (campo === "time") {
+        celda.scope = "col";
+        celda.textContent = horario;
+        if (actual) celda.setAttribute("aria-current", "time");
+      } else if (campo === "condition") {
+        const icono = document.createElement("img");
+        icono.src = new URL(hora.condition.icon, "https://cdn.weatherapi.com").href;
+        icono.alt = hora.condition.text;
+        icono.title = hora.condition.text;
+        icono.width = 44;
+        icono.height = 44;
+        celda.appendChild(icono);
+      } else {
+        const icono = crearIcono(archivo);
+        icono.alt = nombre;
+        icono.width = 16;
+        icono.height = 16;
+        celda.title = nombre;
+        const valor = hora[campo] == null ? "—" : hora[campo] + unidad;
+        celda.append(icono, valor);
+      }
+      fila.appendChild(celda);
+    }
+  }
+
+  // Abro la previsión a partir de la hora local de la ciudad.
+  contenedor.replaceChildren(tabla);
+  const actual = tabla.querySelector(".horaActual");
+  if (actual) contenedor.scrollLeft = actual.offsetLeft;
 }
 
 // Rellena los elementos visuales de la tarjeta del tiempo y la hace visible.
@@ -157,8 +220,11 @@ function mostrarTiempo(tarjeta, datos) {
     `Precipitación: ${actual.precip_mm} mm · 
     Humedad: ${actual.humidity} % · 
     Viento: ${actual.wind_kph} km/h`;
-  mostrarHoras(tarjeta.querySelector(".previsionHoras"), datos.forecast.forecastday[0].hour);
+  const hoy = datos.forecast.forecastday[0];
+  const sol = tarjeta.querySelector(".horasSol");
+  if (sol) mostrarSol(sol, hoy.astro);
   tarjeta.querySelector(".tiempoActual").hidden = false;
+  mostrarHoras(tarjeta.querySelector(".previsionHoras"), hoy.hour, datos.location.localtime, Boolean(sol));
 }
 
 // Coordina la obtención de ubicación, la petición del tiempo y el pintado o manejo de errores.
