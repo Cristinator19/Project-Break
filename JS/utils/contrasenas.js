@@ -92,8 +92,28 @@ export default function iniciarContrasenas() {
   
   const resultado = document.createElement("output");
   resultado.id = "resultadoContrasena";
-  bloqueResultado.appendChild(etiquetaResultado);
-  bloqueResultado.appendChild(resultado);
+
+  const copiar = document.createElement("button");
+  copiar.type = "button";
+  copiar.title = "Copiar contraseña";
+  copiar.setAttribute("aria-label", copiar.title);
+
+  const fila = document.createElement("div");
+  fila.className = "filaContrasena";
+  fila.append(resultado, copiar);
+  const aviso = document.createElement("p");
+  aviso.setAttribute("role", "status");
+  bloqueResultado.append(etiquetaResultado, fila, aviso);
+
+  copiar.addEventListener("click", async () => {
+    const texto = resultado.value;
+    try {
+      await navigator.clipboard.writeText(texto);
+      if (resultado.value === texto) aviso.textContent = "Contraseña copiada";
+    } catch {
+      if (resultado.value === texto) aviso.textContent = "No se pudo copiar. Selecciona la contraseña y cópiala manualmente.";
+    }
+  });
 
   formulario.appendChild(etiqueta);
   formulario.appendChild(control);
@@ -105,6 +125,7 @@ export default function iniciarContrasenas() {
   formulario.addEventListener("submit", (event) => {
     event.preventDefault();
     resultado.value = generarContrasena(longitud.valueAsNumber);
+    aviso.textContent = "";
     bloqueResultado.hidden = false;
   });
 }

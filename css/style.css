@@ -348,9 +348,42 @@ body[data-pagina="enlaces"] header {
 }
 
 /* Destaco la contraseña debajo de su etiqueta y dejo que salte de línea en móvil. */
-#contrasenas output {
-  display: block;
+.filaContrasena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   margin-top: 6px;
+}
+
+#contrasenas .filaContrasena button {
+  flex: none;
+  display: grid;
+  background: transparent;
+  border: none;
+  color: white;
+  transition: color 0.15s ease;
+}
+
+.filaContrasena button::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background-color: currentColor;
+  mask: url("../img/iconos/copiar.svg") center / contain no-repeat;
+}
+
+#contrasenas .filaContrasena button:hover,
+#contrasenas .filaContrasena button:focus-visible {
+  color: #3399ff;
+}
+
+.bloqueResultado p:not(:empty) {
+  margin-top: 8px;
+}
+
+#contrasenas output {
+  min-width: 0;
   font: bold 24px monospace;
   color: #b7e5ff;
   overflow-wrap: anywhere;
