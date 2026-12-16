@@ -33,18 +33,33 @@ footer {
   text-shadow: 0 1px 3px #081322, 0 0 6px #081322;
 }
 
-/* Centro el menú arriba. */
-.menu {
-  display: flex;
+/* Mantengo el menú visible al desplazarse por cualquier página. */
+html {
+  scroll-padding-top: 84px;
+}
+
+header {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
   width: fit-content;
   margin: 16px auto;
+}
+
+.menu {
+  display: flex;
   gap: 4px;
   padding: 6px;
   border: 2px solid var(--menu-borde);
   border-radius: 16px;
   background-color: var(--menu-fondo);
+  transition: background-color 0.2s ease;
   /* Difumino un poco la foto que queda detrás del menú. */
   backdrop-filter: blur(3px);
+}
+
+.menuFijo .menu {
+  background-color: rgba(8, 19, 34, 0.8);
 }
 
 /* Dejo espacio alrededor de cada icono para pulsarlo bien en el móvil. */
@@ -174,22 +189,12 @@ footer {
   font-size: 22px;
 }
 
-/* Dejo el menú arriba en las páginas del reloj y de Weather. */
-body[data-pagina="reloj"] header,
-body[data-pagina="weather"] header,
-body[data-pagina="contrasenas"] header,
-body[data-pagina="enlaces"] header {
-  position: absolute;
-  top: 0;
-  width: 100%;
-}
-
 /* Centro cada tarjeta cuando abro su propia página. */
 .vistaReloj, .vistaWeather, .vistaContrasenas, .vistaEnlaces {
   flex: 1 0 auto;
   display: grid;
   place-items: center;
-  padding: 90px 16px 54px;
+  padding: 0 16px 54px;
 }
 
 .vistaReloj #reloj {

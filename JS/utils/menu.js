@@ -23,4 +23,12 @@ export default function iniciarMenu() {
   // Cada página indica en su body qué icono hay que resaltar.
   const enlaceActual = cabecera.querySelector(`a[href="./${document.body.dataset.pagina}.html"]`);
   enlaceActual.setAttribute("aria-current", "page");
+
+  // El menú empieza a 16 px del borde y se queda fijo a 8 px.
+  function actualizarFondoMenu() {
+    cabecera.classList.toggle("menuFijo", window.scrollY >= 8);
+  }
+
+  actualizarFondoMenu();
+  window.addEventListener("scroll", actualizarFondoMenu);
 }
