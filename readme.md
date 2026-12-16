@@ -1,150 +1,64 @@
-# PROJECT BRAKE 1 - Dashboard
-Bienvenido al primer PROJECT BREAK. Después de varias semanas de duro trabajo vamos a poner en práctica todo lo que has aprendido.
+# Mi dashboard
 
-Vas a crear un Dasboard en el que podrás ver 4 elementos:
-- Un reloj digital 24h + Fecha
-- Una estación meteorológica
-- Un creador de contraseñas seguras
-- Un listado de links interesántes
-(Además de imagenes random de fondo.)
+[**Abrir el dashboard**](https://cristinator19.github.io/Project-Break/)
 
-Cada uno de ellos será independiente entre sí. Se generará una página propia y un script propio. Las CSS también pueden ser propias o generales.
+Soy Cristina y este es mi primer **Project Break**. El reto era crear cuatro herramientas independientes y conseguir que funcionaran juntas en una misma página.
 
-Una vez tengas los cuatro proyectos hechos los uniremos en el `index.html` y funcionarán a la vez.
+Para darle mi toque, elegí un fondo de galaxias, nebulosas y planetas. Cada 20 segundos cambia la imagen y, como algunas son bastante luminosas, añadí un fondo oscuro semitransparente a las tarjetas y al pie de página para que el texto se siga leyendo bien.
 
-Desde el index se podrá acceder a cada página, y habrá cambios si está dentro de la página o en el `index.html`.
+## ¿Qué encontrarás al abrirlo?
 
-Aquí puedes ver el ejemplo:
-https://carlosdiazgirol.github.io/dashboard/
+Desde la portada puedes usar las cuatro herramientas. Si quieres ver alguna con más detalle, pulsa su icono en el menú superior.
 
-Es un ejemplo de como lo puedes hacer pero puedes dar rienda suelta tu imaginación, siempre y cuando cumplas con los objetivos. Simepre puedes añadir más funcionalidades si lo deseas.
+### 🕒 Reloj
 
-Una vez tengas el proyecto finalizado, también puede ser antes, lo subiras a github pages para poder verlo en internet. Para poder subir nuestro proyecto a github pages previamente lo tendremos que tener en nuestro repositorio. Una vez ahí iremos a `settings` (está en el menú de cabecera) y dentro aparecerá en el menú lateral `pages`. Clicka y al entrar solo tienes que seleccionar la `branch`(rama) `main`. Y pulsaremos `SAVE`.
-Esperaremos un par de minutos, refrescaremos esa página y nos dará una URL. Ahí podras ver tu proyecto en internet.
+Muestra la hora de tu dispositivo en formato de 24 horas y la fecha. En la página del reloj añadí siete frases que cambian según el momento del día. Esta es la que aparece de madrugada.
 
+> Son horas de vampiro: si sigues despierto, es que el bug ganó.
 
-Vamos a ver que hay que hacer en cada uno de los proyectos: 
+### 🌤️ El tiempo
 
-## Reloj digital 24h + Fecha:
+En la portada dejé a la vista la temperatura y las precipitaciones por hora. La previsión se abre en la hora actual de la ciudad para que no tengas que desplazarte desde las doce de la noche.
 
-### ¿Como funciona?
-Crea un página que tendrá lo siguiente:
+En la vista completa añadí la sensación térmica, la probabilidad de lluvia, la humedad, el viento y el índice UV. También puedes consultar a qué hora amanece y anochece.
 
-Un reloj digital con la fecha y hora actual del lugar en el que te encuentres. Tendrá las siguientes características: 
-- Por un lado tendremos un reloj digital con horas, minutos y segundos que se tendrá que actualizar automaticamente cada segundo que pase.
-- Tendrás que formatear las hora. Si las horas, minutos y segundos son menores de 10 habrá que añadir un 0 delante para que quede como 01, 02, ...
-- La fecha tendrá formato DD/MM/AAAA 
-- Aparecerán unas frases dependiendo un intervalo de horas. Doy una de ejemplo aunque puedes cambiarlas a tu gusto:
-  - Desde las 00:01 hasta las 07:00 Es hora de descansar. Apaga y sigue mañana
-  - Desde las 07:01 hasta las 12:00 Buenos días, desayuna fuerte y a darle al código
-  - Desde las 12:01 hasta las 14:00 Echa un rato más pero no olvides comer
-  - Desde las 14:01 hasta las 16:00 Espero que hayas comido
-  - Desde las 16:01 hasta las 18:00 Buenas tardes, el último empujón
-  - Desde las 18:01 hasta las 22:00 Esto ya son horas extras, ... piensa en parar pronto
-  - Desde las 22:01 hasta las 00:00 Buenas noches, es hora de pensar en parar y descansar   
-- Dale estilo con CSS
+Si das permiso al navegador, verás el tiempo de tu ubicación. Si prefieres no compartirla, verás el de Sevilla.
 
-### ¿Qué usaremos?
-- `new Date()` Es el objeto que representa la fecha y hora. Tiene varios métodos que nos ayudará a abtener lo que necesitamos:
-  - Hora, minutos y segundos
-  - Día, mes año
-- La hora debe actualizarse sola, es decir que si cambia la hora, el minuto o el segundo deben cambiar automaticamente en pantalla. Piensa en la unidad mínima que se necesita para hacer ese cambio. La fecha también debe cambiar. Para esto podemos usar `setInterval()`
-- Necesitaremos condicionales para las frases. Dependiendo la hora saldrá una u otra
+### 🔐 Generador de contraseñas
 
-### PISTAS PISTAS Y CONSEJOS
-- Aquí tienes como usar el constructor de fechas. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
-- Aquí los métodos necesarios para componerlo todo https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Date
-- Aquí lo que hace y como funciona `setInterval()` https://developer.mozilla.org/es/docs/Web/API/setInterval 
+Puedes elegir entre 12 y 50 caracteres. Para asegurarme de que siempre haya mayúsculas, minúsculas, números y símbolos, primero elijo un carácter de cada grupo, después completo la contraseña y al final mezclo las posiciones. Junto al resultado añadí un botón para copiarlo con un clic.
 
+### 🔗 Enlaces de interés
 
-## Generador de contraseñas seguras:
+Puedes guardar tus páginas favoritas con el nombre que quieras y eliminarlas de una en una o todas a la vez. La lista se guarda en el navegador mediante `localStorage` y se comparte entre la portada y la página de enlaces.
 
-### ¿Como funciona?
-Crea una página que tendrá lo siguiente:
-- Tendrá entre 12 caracteres como mínimo y 50 de máximo. Se podrá elegir el número de caracteres
-- Se compondrá de mayúsculas, minúsculas, números y símbolos. Mínimo una de cada.
-- Tendremos un input dónde meteremos la longitud de la contraseña y un botón para que nos de el resultado.
-- Dale estilo con CSS
+Al comprobar si un enlace está repetido, tuve en cuenta un caso muy práctico. Quería poder guardar dos vídeos distintos de YouTube. Por eso comparo la dirección completa, incluido el identificador de cada vídeo. También compruebo el nombre para evitar que aparezcan dos enlaces llamados «Google» y «google».
 
-### ¿Qué usaremos?
-- `Math.random()` Para generar aleatoriedad
-- Mayúsculas: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-- Minúsculas: "abcdefghijklmnopqrstuvwxyz"
-- Números: "0123456789"
-- Símbolos "!@#$%^&*()-_=+"
+## Lo que he aprendido
 
-### PISTAS Y CONSEJOS
-- Guarda cada uno de los datos (mayúsculas, minúsculas, símbolos y núemeros) en una variable para poder recorrerlos.
-- Usa bucles y condicionales
+Una de las cosas que más he practicado ha sido cómo reutilizar el código. Por ejemplo, para mostrar dos versiones de la previsión meteorológica, uso la misma respuesta de la API y elijo qué datos enseñar según la página.
 
-## Listado de links:
+He trabajado con **HTML, CSS y JavaScript**. Utilicé Grid y Flexbox para adaptar las tarjetas al tamaño de la pantalla, y `fetch` y `async/await` para consultar el tiempo. También aprendí a escuchar el evento `storage` para que, si añades un enlace en una pestaña, la lista se actualice en la otra.
 
-### ¿Como funciona?
-Crea una página que tendrá lo siguiente:
-- Tendremos 2 inputs. Uno de ellos será el título que aparecerá en cada uno de nuestros elementos. Al pulsar el botón de `añadir link` se añadirá en el DOM pero también en nuestro `localStorage` para poder recuperarlo siempre.
-- Cada uno de los elementos tendrá el nombre que hemos añadido y el enlace al pulsar sobre él (ya sea el texto o el bloque completo). También tendrá un botón de eliminar si ya no vamos a hacer uso de él.
-- Será un listado de links que funcionará de la misma manera tanto en la página independiente como en el dashboard.
-- Dale estilo con CSS
+## Cómo probarlo en local
 
-### ¿Qué usaremos?
-- `CreateElement`, `appedChild`, ... o directamente un template con `innerHTML`.
-- `LocalStorage` para generar persistencia y guardar esos datos.
+1. Clona el repositorio y entra en la carpeta del proyecto.
 
-### PISTAS Y CONSEJOS
-- Guarda el dato en el `localStorage` a la vez que se crea en el `DOM`
-- Cuando se carga la página el dato del `LocalStorage` deberá aparecer de inicio
+   ```bash
+   git clone https://github.com/Cristinator19/Project-Break.git
+   cd Project-Break
+   ```
 
-## Estación meteorológica:
+2. Abre la carpeta en Visual Studio Code.
+3. Con la extensión **Live Server** instalada, haz clic derecho en `index.html` y elige **Open with Live Server**.
 
-### ¿Como funciona?
-Crea una página que tendrá lo siguiente:
-- El tiempo en el momento en el que accedemos a la página con varios elementos:
-  - Ciudad y Pais. Pondremos la ciudad y País en el que nos encontramos.
-  - El estado del clima.
-  - Imagen y grados celsius de nuestra ciudad.
-  - Precipitaciones, humedad y viento km/h.
-- La previsión por horas en el día en el que estamos. Con su hora, imagen y grados celsius. 
-- Dale estilo con CSS.
+Para usar tu propia clave de [WeatherAPI](https://www.weatherapi.com/), cambia el valor de `apiKey` en [weather.js](./JS/utils/weather.js). Ten en cuenta que las claves incluidas en el JavaScript del navegador son públicas.
 
-### ¿Qué usaremos?
-- API del tiempo de `https://www.weatherapi.com/`
-- Necesitarás una API KEY. Podrás conseguirla entrando en la url de weatherapi y pulsando en signup. Rellena los datos que pide y nada más entrar os aparecerá esa API KEY.
-- Puedes probar que funciona en esta página: `https://www.weatherapi.com/api-explorer.aspx` metiendo la APIKEY y dándole al botón de `show response`
-- Aquí está la documentación completa `https://www.weatherapi.com/docs/`
-- Este es el `base URL` al que tendréis que acceder `http://api.weatherapi.com/v1` añadiremos detrás lo que necesitemos. 
- - Este es un ejemplo de endpoint con la APIKEY y la ciudad. Solo habría que cambiar los datos de `${apiKey}` por la nuestra y `${ciudad}` por la elegida por nosotros `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${city}&aqi=no`
-- `fetch` para hacer peticiones a la API.
+## Créditos
 
-### PISTAS Y CONSEJOS
-- La URL base es `http` cámbiala desde el inicio por `https` para no tener problemas en el futuro de bloqueos de seguridad.
-- Usa `promesas` o `ASYNC/AWAIT` para crear la asincronía en las peticiopnes `fetch`
-- Piensa si necesitas solo un endpoint o varios. Revisa que trae cada petición.
-- Estructura bien tu código 
+- Fotografías de fondo de [Unsplash](https://unsplash.com/).
+- Datos e iconos de la previsión meteorológica de [WeatherAPI](https://www.weatherapi.com/).
 
-## Imagenes random background:
+---
 
-### ¿Como funciona?
-Todas las páginas de tu proyecto tendrán una imagen random de background. Cambiará cada 15 segundos (o el tiempo que decidas).
-
-### ¿Qué usaremos? 
-- `Math.random()` para generar aleatoriedad
-- En esta página `https://unsplash.com/es` podrás sacar imagenes de calidad de manera gratuíta. Puedes elegir otras páginas sin problema. O directamente desde goolge. Usa 10 minagenes mínimo para darle más dinamismo
-- Estilos en línea que añadiremos con JS. 
-  - Este puede ser un ejemplo: `document.body.style.backgroundImage = "url('mi-imagen.jpg')"`;
-- `setInterval` para darle ese tiempo de cambio
-
-### PISTAS Y CONSEJOS
-Puedes generar de inicio una imagen de fondo por CSS o directamente hacer que la función se invoque y luego cada 15 segundos, o el tiempo que decidas.
-
-_____________________________________________
-
-### CONSEJOS GENERALES
-- 80% Pensar, 20% programar.
-- Coge boli y papel y genera tu proyecto en un cuaderno. Divide el problema en otros pequeños y ve resolviéndolos poco a poco.
-- Comienza por lo que te parezca más fácil. Elige uno de los cuatro y ve construyendo según se acaba.
-- Organiza bien tus archivos y carpetas (JS, CSS, assets/img, ...).
-- Crea cada parte independiente de las demás. Luego únelas en el `index.html`.
-- Crea un script diferente por cada una de las partes. Luego puedes poner en cada archivo HTML los scripts necesarios. 1,2... o todos.
-- Línea que se escribe, programa que se prueba. console.log() para todo. Es más fácil solucionar paso a paso que hacer ingeniería inversa.
-- Las rutas que se escriben para las imagens que hagamos dentro de nuestros JS, cuando renderizan es probable que de error cuando esté subida a `github pages`. Revisa tus rutas relativas `./` o `../`
-- Usa internet para buscar soluciones. No las copies, entiendelás y hazlas tuyas.
+Diseñado y desarrollado por [Cristina](https://github.com/Cristinator19).
