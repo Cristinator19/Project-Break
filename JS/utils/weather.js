@@ -143,7 +143,57 @@ function mostrarSol(contenedor, astro) {
   }
 }
 
-function mostrarHoras(contenedor, horas, horaLocal, vistaCompleta) {
+let temporizadorHora;
+
+function marcarHoraActual(tabla, horas, renovarDia) {
+  clearTimeout(temporizadorHora);
+  const ahora = Date.now();
+  // WeatherAPI indica el inicio de cada hora en segundos, independientemente de la zona horaria del navegador.
+  const indice = horas.findIndex(hora => {
+    const inicio = hora.time_epoch * 1000;
+    return inicio <= ahora && ahora < inicio + 3600000;
+  });
+
+  for (const celda of tabla.querySelectorAll(".horaActual")) {
+    celda.classList.remove("horaActual");
+    celda.removeAttribute("aria-current");
+  }
+  if (indice === -1) return;
+
+  for (const fila of tabla.rows) {
+    fila.cells[indice].classList.add("horaActual");
+  }
+  const actual = tabla.rows[0].cells[indice];
+  actual.setAttribute("aria-current", "time");
+
+  // Espero hasta el próximo cambio de hora sin comprobar el reloj cada segundo.
+  const siguiente = (horas[indice].time_epoch + 3600) * 1000;
+  temporizadorHora = setTimeout(() => {
+    const finDelDia = (horas[horas.length - 1].time_epoch + 3600) * 1000;
+    if (Date.now() >= finDelDia) {
+      renovarDia();
+    } else {
+      marcarHoraActual(tabla, horas, renovarDia);
+    }
+  }, siguiente - ahora);
+  return actual;
+}
+
+function desplazarAlEntrar(contenedor, actual) {
+  // Si la ubicación sustituye a Sevilla, conservo el desplazamiento del usuario.
+  if (!actual || contenedor.dataset.desplazado) return;
+  contenedor.dataset.desplazado = "true";
+
+  // Dejo una hora anterior visible siempre que quepan las dos columnas.
+  const anterior = actual.previousElementSibling;
+  const caben = anterior && anterior.offsetWidth + actual.offsetWidth <= contenedor.clientWidth;
+  contenedor.scrollTo({
+    left: caben ? anterior.offsetLeft : actual.offsetLeft,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+  });
+}
+
+function mostrarHoras(contenedor, horas, vistaCompleta, renovarDia) {
   // Cada fila indica el icono, el título, el campo de WeatherAPI y su unidad.
   const filas = [
     [null, "Hora", "time"],
@@ -163,7 +213,6 @@ function mostrarHoras(contenedor, horas, horaLocal, vistaCompleta) {
 
   const tabla = document.createElement("table");
   tabla.setAttribute("aria-label", "Previsión de hoy por horas");
-  const horaActual = Number(horaLocal.split(" ")[1].split(":")[0]);
   for (const [archivo, nombre, campo, unidad] of filas) {
     const fila = tabla.insertRow();
     fila.dataset.campo = campo;
@@ -171,12 +220,9 @@ function mostrarHoras(contenedor, horas, horaLocal, vistaCompleta) {
     for (const hora of horas) {
       const celda = document.createElement(campo === "time" ? "th" : "td");
       const horario = hora.time.split(" ")[1];
-      const actual = Number(horario.split(":")[0]) === horaActual;
-      if (actual) celda.className = "horaActual";
       if (campo === "time") {
         celda.scope = "col";
         celda.textContent = horario;
-        if (actual) celda.setAttribute("aria-current", "time");
       } else if (campo === "condition") {
         const icono = document.createElement("img");
         icono.src = new URL(hora.condition.icon, "https://cdn.weatherapi.com").href;
@@ -200,8 +246,8 @@ function mostrarHoras(contenedor, horas, horaLocal, vistaCompleta) {
 
   // Abro la previsión a partir de la hora local de la ciudad.
   contenedor.replaceChildren(tabla);
-  const actual = tabla.querySelector(".horaActual");
-  if (actual) contenedor.scrollLeft = actual.offsetLeft;
+  const actual = marcarHoraActual(tabla, horas, renovarDia);
+  desplazarAlEntrar(contenedor, actual);
 }
 
 // Rellena los elementos visuales de la tarjeta del tiempo y la hace visible.
@@ -224,7 +270,20 @@ function mostrarTiempo(tarjeta, datos) {
   const sol = tarjeta.querySelector(".horasSol");
   if (sol) mostrarSol(sol, hoy.astro);
   tarjeta.querySelector(".tiempoActual").hidden = false;
-  mostrarHoras(tarjeta.querySelector(".previsionHoras"), hoy.hour, datos.location.localtime, Boolean(sol));
+  const contenedor = tarjeta.querySelector(".previsionHoras");
+  // Solo al terminar el día necesito pedir las horas del día siguiente.
+  async function renovarDia() {
+    const tabla = contenedor.querySelector("table");
+    const { lat, lon } = datos.location;
+    try {
+      const nuevosDatos = await obtenerTiempo(`${lat},${lon}`);
+      if (tabla.isConnected) mostrarTiempo(tarjeta, nuevosDatos);
+    } catch {
+      if (!tabla.isConnected) return;
+      contenedor.textContent = "No se pudo actualizar la previsión. Recarga la página para volver a intentarlo.";
+    }
+  }
+  mostrarHoras(contenedor, hoy.hour, Boolean(sol), renovarDia);
 }
 
 // Coordina la obtención de ubicación, la petición del tiempo y el pintado o manejo de errores.
@@ -243,7 +302,8 @@ export default async function iniciarWeather() {
     try {
       const datosIniciales = await obtenerTiempo("Sevilla");
       mostrarTiempo(tarjeta, datosIniciales);
-    } catch {
+    } catch (error) {
+      console.log(error);
       tarjeta.querySelector(".lugar").textContent = "No se pudo cargar el tiempo.";
     }
   }
