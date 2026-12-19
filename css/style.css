@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 /* Guardo los colores que comparten el menú y las tarjetas. */
 :root {
   /* Opacidad: último número, más bajo más transparente. */
@@ -8,6 +15,7 @@
 
 /* Centro la foto y hago que cubra toda la pantalla. */
 body {
+  font-family: "Space Grotesk", system-ui, sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
