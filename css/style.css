@@ -256,6 +256,11 @@ header {
   line-height: 1.5;
 }
 
+/* Permito saltos entre datos, pero mantengo cada valor junto a su unidad. */
+.detallesWeather span {
+  white-space: nowrap;
+}
+
 /* Uso el mismo borde y fondo para la previsión y los recuadros de los enlaces. */
 .previsionHoras,
 .listaEnlaces:not(:empty),

@@ -262,10 +262,21 @@ function mostrarTiempo(tarjeta, datos) {
   icono.src = new URL(datos.current.condition.icon, "https://cdn.weatherapi.com").href;
   
   const actual = datos.current;
-  tarjeta.querySelector(".detallesWeather").textContent =
-    `Precipitación: ${actual.precip_mm} mm · 
-    Humedad: ${actual.humidity} % · 
-    Viento: ${actual.wind_kph} km/h`;
+  const detalles = tarjeta.querySelector(".detallesWeather");
+  const datosActuales = [
+    `Precipitación: ${actual.precip_mm} mm ·`,
+    `Humedad: ${actual.humidity} % ·`,
+    `Viento: ${actual.wind_kph} km/h`
+  ];
+
+  detalles.replaceChildren();
+  for (const texto of datosActuales) {
+    const dato = document.createElement("span");
+    dato.textContent = texto;
+    if (detalles.firstChild) detalles.append(" ");
+    detalles.appendChild(dato);
+  }
+
   const hoy = datos.forecast.forecastday[0];
   const sol = tarjeta.querySelector(".horasSol");
   if (sol) mostrarSol(sol, hoy.astro);
