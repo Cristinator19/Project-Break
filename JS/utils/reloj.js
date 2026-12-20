@@ -41,10 +41,10 @@ export default function iniciarReloj() {
 
   // Creo los elementos donde irán la hora y la fecha.
   const hora = document.createElement("time");
-  hora.id = "hora";
+  hora.className = "hora";
 
   const fecha = document.createElement("p");
-  fecha.id = "fecha";
+  fecha.className = "fecha";
 
   // Inserto los elementos base dentro de la tarjeta.
   tarjeta.appendChild(titulo);
