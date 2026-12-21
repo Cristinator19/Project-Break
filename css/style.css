@@ -54,16 +54,19 @@ header {
   margin: 16px auto;
 }
 
+/* El menú y las tarjetas comparten el borde y el fondo translúcido. */
+.menu, .tarjeta {
+  border: 2px solid var(--menu-borde);
+  border-radius: 16px;
+  background-color: var(--menu-fondo);
+  backdrop-filter: blur(3px);
+}
+
 .menu {
   display: flex;
   gap: 4px;
   padding: 6px;
-  border: 2px solid var(--menu-borde);
-  border-radius: 16px;
-  background-color: var(--menu-fondo);
   transition: background-color 0.2s ease;
-  /* Difumino un poco la foto que queda detrás del menú. */
-  backdrop-filter: blur(3px);
 }
 
 .menuFijo .menu {
@@ -84,13 +87,12 @@ header {
   filter: brightness(0) invert(1) drop-shadow(0 1px 2px #172134);
 }
 
-/*Resalto los enlaces del menú*/
-.menu a[aria-current="page"],
-.menu a:hover,
-.menu a:focus-visible {
+/* Resalto la página actual y los enlaces al interactuar con ellos. */
+.menu a:is([aria-current="page"], :hover, :focus-visible) {
   background-color: var(--menu-resaltado);
 }
-/*Añado un borde al navegar con el teclado*/
+
+/* Añado un borde al navegar con el teclado. */
 .menu a:focus-visible {
   outline: 2px solid white;
 }
@@ -151,25 +153,23 @@ header {
   }
 }
 
-/* Uso el mismo borde celeste del menú para las cuatro tarjetas. */
 .tarjeta {
   width: fit-content;
   padding: 16px 24px;
-  border: 2px solid var(--menu-borde);
-  border-radius: 16px;
-  background-color: var(--menu-fondo);
-  backdrop-filter: blur(3px);
   color: white;
   text-shadow: 0 1px 3px #172134;
   text-align: center;
 }
 
-/* Centro el icono y el nombre juntos en la cabecera de cada tarjeta. */
-.tituloTarjeta {
+/* Centro los iconos y el texto de los títulos y las horas de sol. */
+.tituloTarjeta, .horasSol, .horasSol span {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.tituloTarjeta {
   /* Dejo aire debajo del título antes de que empiece el contenido. */
   margin-bottom: 20px;
   /* Dejo la línea celeste un poco más corta que el ancho del contenido. */
@@ -225,12 +225,15 @@ header {
   font-size: clamp(1.05rem, 2.5vw, 1.25rem);
 }
 
-/* Limito el ancho de Weather para que quede compacta en index. */
-.weather {
+/* Ajusto las tarjetas al espacio disponible en su columna. */
+.weather, .contrasenas, .enlaces {
   width: 100%;
-  max-width: 420px;
-  min-width: 0;
   box-sizing: border-box;
+  min-width: 0;
+}
+
+.weather {
+  max-width: 420px;
   font-size: 18px;
 }
 
@@ -240,13 +243,12 @@ header {
   font-weight: bold;
 }
 
-.tiempoActual img {
+.tiempoActual img, .temperatura {
   vertical-align: middle;
 }
 
 .temperatura {
   font-size: 36px;
-  vertical-align: middle;
   margin-left: 4px;
 }
 
@@ -261,12 +263,15 @@ header {
   white-space: nowrap;
 }
 
-/* Uso el mismo borde y fondo para la previsión y los recuadros de los enlaces. */
+/* La previsión y los recuadros de los enlaces comparten el borde. */
 .previsionHoras,
 .listaEnlaces:not(:empty),
 .listaEnlaces li {
   border: 1px solid var(--menu-borde);
   border-radius: 10px;
+}
+
+.listaEnlaces:not(:empty), .listaEnlaces li {
   background-color: var(--menu-fondo);
 }
 
@@ -329,13 +334,6 @@ header {
   border-bottom: 1px solid #a0ddff;
 }
 
-.horasSol, .horasSol span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .horasSol {
   flex-wrap: wrap;
   column-gap: 24px;
@@ -367,10 +365,7 @@ header {
 
 /* En la portada dejo la tarjeta compacta. */
 .contrasenas, .enlaces {
-  width: 100%;
   max-width: 380px;
-  box-sizing: border-box;
-  min-width: 0;
 }
 
 /* En su propia página le doy más espacio al formulario. */
@@ -380,16 +375,21 @@ header {
 }
 
 /* Coloco la etiqueta, el campo, el botón y el resultado uno debajo de otro. */
-.contrasenas form, .enlaces form {
+:is(.contrasenas, .enlaces) form {
   display: grid;
   gap: 12px;
 }
 
-.contrasenas input, .contrasenas button, .enlaces input, .enlaces button {
+:is(.contrasenas, .enlaces) :is(input, button) {
   font: inherit;
   padding: 10px;
   border: 1px solid var(--menu-borde);
   border-radius: 8px;
+}
+
+:is(.contrasenas, .enlaces) input {
+  min-width: 0;
+  color: white;
 }
 
 /* Agrupo el número y las dos flechas dentro del mismo borde. */
@@ -404,9 +404,7 @@ header {
 
 .contrasenas input {
   grid-row: span 2;
-  min-width: 0;
   border: 0;
-  color: white;
   background: transparent;
   text-align: center;
   font-weight: bold;
@@ -429,7 +427,7 @@ header {
   color: #b7e5ff;
 }
 
-.contrasenas button, .enlaces button {
+:is(.contrasenas, .enlaces) button {
   background-color: #b7e5ff;
   color: #172134;
   cursor: pointer;
@@ -440,7 +438,7 @@ header {
   box-sizing: border-box;
 }
 
-.contrasenas button[type="submit"], .enlaces button[type="submit"], .enlaces .eliminarTodos {
+:is(.contrasenas, .enlaces) button[type="submit"], .enlaces .eliminarTodos {
   font-size: 20px;
   font-weight: bold;
 }
@@ -471,8 +469,7 @@ header {
   mask: url("../img/iconos/copiar.svg") center / contain no-repeat;
 }
 
-.contrasenas .filaContrasena button:hover,
-.contrasenas .filaContrasena button:focus-visible {
+.contrasenas .filaContrasena button:is(:hover, :focus-visible) {
   color: #3399ff;
 }
 
@@ -496,11 +493,8 @@ header {
   font-size: 18px;
 }
 
-/* Mantengo los campos oscuros y dejo que la dirección quepa también en móvil. */
 .enlaces input {
-  min-width: 0;
   background-color: #15283c;
-  color: white;
 }
 
 .enlaces input::placeholder {
@@ -559,6 +553,11 @@ header {
   text-decoration: underline;
 }
 
+.enlaces .listaEnlaces button, .enlaces .eliminarTodos {
+  background-color: #15283c;
+  color: white;
+}
+
 /* Coloco la X en la esquina tomando como referencia el recuadro de cada enlace. */
 .enlaces .listaEnlaces button {
   position: absolute;
@@ -570,22 +569,16 @@ header {
   height: 24px;
   padding: 0;
   border-radius: 50%;
-  background-color: #15283c;
-  color: white;
   font-size: 18px;
   line-height: 1;
 }
 
 .enlaces .eliminarTodos {
   margin-top: 12px;
-  background-color: #15283c;
-  color: white;
   border-color: #ed8998;
 }
 
-.enlaces .eliminarTodos:hover,
-.enlaces .eliminarTodos:focus-visible,
-.enlaces .listaEnlaces button:hover,
-.enlaces .listaEnlaces button:focus-visible {
+.enlaces .eliminarTodos:is(:hover, :focus-visible),
+.enlaces .listaEnlaces button:is(:hover, :focus-visible) {
   background-color: #983545;
 }
