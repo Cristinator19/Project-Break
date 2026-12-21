@@ -6,6 +6,8 @@ Soy Cristina y este es mi primer **Project Break**. El reto era crear cuatro her
 
 Para darle mi toque, elegí un fondo de galaxias, nebulosas y planetas. Cada 20 segundos cambia la imagen y, como algunas son bastante luminosas, añadí un fondo oscuro semitransparente a las tarjetas y al pie de página para que el texto se siga leyendo bien.
 
+![Portada del dashboard con el reloj, los enlaces, el tiempo en Sevilla y el generador de contraseñas sobre un fondo de la Tierra](./img/capturas/inicio.png)
+
 ## ¿Qué encontrarás al abrirlo?
 
 Desde la portada puedes usar las cuatro herramientas. Si quieres ver alguna con más detalle, pulsa su icono en el menú superior.
